@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f8f3">
+<title>PAUSE — Give your attention room to breathe</title>
+<style>
+:root{--paper:#f7f8f3;--white:#fff;--ink:#202b35;--muted:#65727a;--green:#b9d96b;--green-dark:#557b3e;--peach:#f4b99f;--lav:#d9d2f5;--blue:#c7e4e7;--line:#e5e9e1;--shadow:0 18px 55px rgba(42,61,45,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:.13em}.brand-icon{width:35px;height:35px;background:var(--ink);color:var(--green);border-radius:12px;display:grid;place-items:center;font-size:18px}
+.navlinks{display:flex;gap:30px;font-size:13px;color:var(--muted)}.navlinks a:hover{color:var(--green-dark)}.navbtn{border:1px solid #c7d6a4;border-radius:999px;padding:10px 17px;font-size:12px;font-weight:750;background:#fff}
+.hero{padding:76px 0 84px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:600px;height:600px;right:-180px;top:-260px;border-radius:50%;background:#e4edce;opacity:.75}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;position:relative}.hero h1{font-size:clamp(50px,6.5vw,82px);line-height:.99;letter-spacing:-.07em;margin:0 0 23px;max-width:600px}.hero h1 span{color:var(--green-dark)}.hero p{font-size:17px;color:var(--muted);max-width:520px;line-height:1.75}.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 20px;border-radius:999px;font-size:13px;font-weight:800}.primary{background:var(--ink);color:#fff;box-shadow:0 10px 25px #202b3520}.secondary{background:#fff;border:1px solid var(--line)}
+.hero-art{min-height:490px;position:relative;display:grid;place-items:center}.blob{position:absolute;width:400px;height:400px;border-radius:48% 52% 61% 39%/45% 44% 56% 55%;background:#e3edc9;transform:rotate(-18deg)}.phone{position:relative;width:250px;height:450px;background:#26323a;border-radius:38px;padding:10px;box-shadow:0 28px 60px #25352d35;transform:rotate(5deg)}.phone-screen{height:100%;border-radius:29px;background:#fbfcf7;padding:30px 16px 15px;overflow:hidden}.speaker{position:absolute;top:15px;left:50%;transform:translateX(-50%);width:68px;height:15px;border-radius:20px;background:#182128;z-index:2}.phone-top{display:flex;justify-content:space-between;font-size:9px;color:#738078}.phone-screen h3{font-size:21px;line-height:1.1;margin:23px 0 5px;letter-spacing:-.04em}.phone-screen p{font-size:9px;margin:0;color:#7c8880}.ring{width:145px;height:145px;border-radius:50%;background:conic-gradient(#9fc75d 0 78%,#e7ecdf 78%);margin:25px auto 18px;display:grid;place-items:center}.ring-in{width:125px;height:125px;border-radius:50%;background:#fbfcf7;display:grid;place-items:center;text-align:center}.ring-in strong{display:block;font-size:26px;letter-spacing:-.06em}.ring-in span{font-size:8px;color:#879187}.mini-row{display:flex;align-items:center;gap:8px;background:#eef2e9;border-radius:11px;padding:9px;margin-top:8px;font-size:9px;color:#536052}.mini-row b{margin-left:auto;color:#57783d}.phone-action{background:#b9d96b;border-radius:10px;text-align:center;padding:10px;margin-top:14px;font-size:9px;font-weight:850;color:#263323}
+.nfc{position:absolute;right:0;bottom:38px;width:190px;height:120px;border-radius:17px;background:linear-gradient(135deg,#c9e58c,#9fc76a);box-shadow:0 18px 38px #435a3330;transform:rotate(-10deg);padding:16px;color:#2d3b2b;border:1px solid #fff9}.nfc b{font-size:14px;letter-spacing:.16em}.nfc .wave{float:right;font-size:27px}.nfc small{position:absolute;bottom:13px;left:16px;font-size:8px;letter-spacing:.12em;font-weight:800}.spark{position:absolute;left:3%;top:75px;color:#799b4d;font-size:42px}.note{position:absolute;left:-5px;bottom:70px;background:#fff;border-radius:15px;padding:12px 15px;box-shadow:var(--shadow);font-size:10px;color:var(--muted);transform:rotate(-5deg)}.note strong{display:block;color:var(--ink);font-size:12px}
+section{padding:86px 0}.section-white{background:#fff}.section-title{max-width:720px;margin-bottom:40px}.section-title h2{font-size:clamp(34px,4.3vw,52px);line-height:1.08;letter-spacing:-.055em;margin:0 0 14px}.section-title p{font-size:16px;color:var(--muted);max-width:660px;margin:0}
+.problem{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.problem-illustration{min-height:330px;background:#f0f3e8;border-radius:28px;position:relative;display:grid;place-items:center;overflow:hidden}.orbit{width:230px;height:230px;border-radius:50%;border:1px dashed #a6bd85;position:absolute}.orbit:before,.orbit:after{content:"";position:absolute;width:45px;height:45px;border-radius:50%;background:var(--peach);top:10px;left:20px}.orbit:after{background:var(--lav);top:auto;left:auto;bottom:12px;right:5px}.illustration-phone{width:125px;height:220px;background:#34424a;border-radius:23px;padding:7px;transform:rotate(-8deg);z-index:1;box-shadow:0 15px 30px #34424a30}.illustration-screen{height:100%;border-radius:17px;background:#fff;padding:20px 10px;text-align:center}.app-bubbles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}.app-bubbles i{height:25px;border-radius:8px;background:#f4b99f}.app-bubbles i:nth-child(2){background:#d9d2f5}.app-bubbles i:nth-child(3){background:#c7e4e7}.app-bubbles i:nth-child(4){background:#b9d96b}.illustration-screen small{font-size:8px;color:#849087}.problem-copy h2{font-size:clamp(34px,4vw,48px);letter-spacing:-.055em;line-height:1.08;margin:0 0 16px}.problem-copy p{color:var(--muted);font-size:15px}.pain-list{list-style:none;padding:0;margin:25px 0 0}.pain-list li{display:flex;gap:12px;align-items:flex-start;margin:15px 0;color:#53616a;font-size:13px}.check{flex:0 0 24px;height:24px;border-radius:8px;background:#e8efd9;color:#5a7a3d;display:grid;place-items:center;font-weight:900}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.flow-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:19px;min-height:210px;position:relative}.flow-card .num{font-size:10px;color:#71934a;font-weight:900;letter-spacing:.12em}.flow-visual{height:65px;display:flex;align-items:center;font-size:34px}.flow-card h3{font-size:15px;margin:5px 0}.flow-card p{font-size:11px;color:var(--muted);margin:0}
+.feature-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}.feature-card{grid-column:span 2;border:1px solid var(--line);border-radius:22px;background:#fff;padding:23px;min-height:225px;box-shadow:0 8px 25px #25352d08}.feature-card.wide{grid-column:span 3}.feature-card .art{height:74px;display:flex;align-items:center;gap:8px;margin-bottom:8px}.art-circle{width:58px;height:58px;border-radius:20px;background:#e8efd9;display:grid;place-items:center;font-size:27px}.art-circle.peach{background:#fbe6dc}.art-circle.lav{background:#eeeafb}.feature-card h3{margin:0 0 7px;font-size:17px}.feature-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.comparison-wrap{background:#f0f3e8;border-radius:28px;padding:30px}.compare{width:100%;border-collapse:collapse}.compare th,.compare td{text-align:left;padding:16px 14px;border-bottom:1px solid #dce4d2;font-size:12px}.compare th{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#75816f}.compare td{color:#58645b}.compare td:last-child{color:#43652e;font-weight:750}.compare tr:last-child td{border:0}.compare .col-pause{background:#e5edcf}
+.insight{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:center}.insight-copy h2{font-size:clamp(34px,4.2vw,50px);letter-spacing:-.055em;line-height:1.08;margin:0 0 15px}.insight-copy p{color:var(--muted);font-size:15px}.insight-card{background:#fff;border:1px solid var(--line);border-radius:25px;padding:25px;box-shadow:var(--shadow)}.insight-card .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800}.tag{background:#edf4df;color:#5b7c3c;padding:6px 10px;border-radius:99px;font-size:9px}.stat{font-size:48px;font-weight:850;letter-spacing:-.07em;margin:18px 0 0}.stat small{font-size:12px;color:var(--muted);letter-spacing:0;font-weight:600}.bars{display:flex;align-items:end;gap:12px;height:95px;margin-top:15px;border-bottom:1px solid var(--line);padding:0 7px}.bar{flex:1;border-radius:7px 7px 0 0;background:#c8dfa0}.bar:nth-child(2n){background:#d9d2f5}.bar:nth-child(1){height:35%}.bar:nth-child(2){height:62%}.bar:nth-child(3){height:47%}.bar:nth-child(4){height:82%}.bar:nth-child(5){height:54%}.bar:nth-child(6){height:30%}.bar:nth-child(7){height:42%}.days{display:flex;justify-content:space-around;color:#96a096;font-size:9px;margin-top:8px}.insight-tip{margin-top:18px;background:#f2f5eb;border-radius:13px;padding:13px;font-size:11px;color:#53624c}.vision{background:#26343a;color:#fff;border-radius:30px;padding:45px;display:grid;grid-template-columns:1fr .8fr;gap:30px;align-items:center;overflow:hidden;position:relative}.vision:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#b9d96b1c;right:-60px;top:-100px}.vision h2{font-size:clamp(35px,4vw,50px);line-height:1.06;letter-spacing:-.055em;margin:0 0 15px;position:relative;z-index:1}.vision p{color:#c2ceca;font-size:14px;max-width:520px;position:relative;z-index:1}.vision-art{height:220px;display:grid;place-items:center;position:relative;z-index:1}.big-card{width:230px;height:145px;border-radius:20px;background:linear-gradient(135deg,#d3ed9c,#a8cf70);color:#2d3d2c;padding:20px;transform:rotate(8deg);box-shadow:0 25px 45px #0004}.big-card strong{font-size:18px;letter-spacing:.15em}.big-card span{float:right;font-size:28px}.big-card small{display:block;margin-top:62px;font-size:9px;letter-spacing:.13em;font-weight:800}
+.closing{text-align:center;padding:90px 0 100px}.closing h2{font-size:clamp(39px,5vw,62px);letter-spacing:-.06em;line-height:1.05;margin:0 auto 15px;max-width:760px}.closing h2 span{color:var(--green-dark)}.closing p{color:var(--muted);max-width:590px;margin:0 auto 25px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:#89938b;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.hero-grid,.problem,.insight,.vision{grid-template-columns:1fr}.hero-art{min-height:430px}.flow{grid-template-columns:repeat(2,1fr)}.feature-card{grid-column:span 3}.feature-card.wide{grid-column:span 3}}
+@media(max-width:560px){.wrap{width:calc(100% - 30px)}nav{height:68px}.navlinks{display:none}.hero{padding:55px 0 45px}.hero p{font-size:15px}.hero-art{min-height:390px}.phone{transform:scale(.83) rotate(5deg)}.nfc{right:-4px;bottom:15px;transform:scale(.82) rotate(-10deg)}.note{left:-8px;bottom:45px}.section{padding:62px 0}.problem-illustration{min-height:270px}.flow{grid-template-columns:1fr 1fr}.flow-card{min-height:185px;padding:14px}.feature-grid{display:block}.feature-card,.feature-card.wide{margin-bottom:13px;min-height:auto}.comparison-wrap{padding:12px;overflow-x:auto}.compare{min-width:530px}.vision{padding:28px 22px}.vision-art{height:180px}.closing{padding:70px 0}}
+</style>
+</head>
+<body>
+<header class="wrap"><nav>
+ <a class="brand" href="#home"><span class="brand-icon">Ⅱ</span> PAUSE</a>
+ <div class="navlinks"><a href="#how">How it works</a><a href="#features">Features</a><a href="#difference">The difference</a><a href="#vision">Our vision</a></div>
+ <a class="navbtn" href="#how">Explore the idea ↗</a>
+</nav></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-grid">
+ <div>
+  <h1>Give your attention <span>room to breathe.</span></h1>
+  <p>Your phone can make everything feel urgent. PAUSE helps you make space for what matters — with a simple NFC tap, thoughtful focus routines and a better understanding of your digital habits.</p>
+  <div class="actions"><a class="btn primary" href="#how">See how PAUSE works ↗</a><a class="btn secondary" href="#difference">Why it's different</a></div>
+ </div>
+ <div class="hero-art">
+  <div class="blob"></div><div class="spark">✳</div>
+  <div class="note"><strong>A little more intention.</strong>A lot more room to focus.</div>
+  <div class="phone"><div class="speaker"></div><div class="phone-screen">
+   <div class="phone-top"><span>9:41</span><span>● ● ●</span></div><h3>You're in your zone.</h3><p>Study mode is keeping you on track.</p>
+   <div class="ring"><div class="ring-in"><div><strong>32:18</strong><span>FOCUS TIME LEFT</span></div></div></div>
+   <div class="mini-row">◉ Selected apps <b>3 paused</b></div><div class="mini-row">✓ Next up <b>Assignment</b></div>
+   <div class="phone-action">BACK TO WHAT MATTERS</div>
+  </div></div>
+  <div class="nfc"><b>PAUSE</b><span class="wave">)))</span><small>YOUR INTENTION. ONE TAP.</small></div>
+ </div>
+</div></section>
+
+<section class="section section-white"><div class="wrap problem">
+ <div class="problem-illustration">
+  <div class="orbit"></div><div class="illustration-phone"><div class="illustration-screen"><small>Just checking one thing…</small><div class="app-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i></div><div style="height:8px;background:#edf0e9;border-radius:9px;margin-top:25px"></div><div style="height:8px;width:65%;background:#edf0e9;border-radius:9px;margin:9px auto"></div></div></div>
+ </div>
+ <div class="problem-copy"><h2>Ever picked up your phone for a second… and lost twenty minutes?</h2><p>Distraction isn't always a decision. Sometimes it's a habit that happens before we notice.</p>
+  <ul class="pain-list"><li><span class="check">✓</span><span>We open familiar apps without thinking.</span></li><li><span class="check">✓</span><span>Timers are easy to dismiss in the moment.</span></li><li><span class="check">✓</span><span>Usage reports tell us how long — but not always why.</span></li></ul>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="section-title"><h2>A small ritual for a more intentional day.</h2><p>PAUSE connects a physical action with a digital routine, then helps you learn from the moments that interrupt it.</p></div>
+ <div class="flow">
+  <article class="flow-card"><div class="num">01 / TAP</div><div class="flow-visual">▣</div><h3>Tap your PAUSE card</h3><p>Bring your NFC card close to your phone to begin.</p></article>
+  <article class="flow-card"><div class="num">02 / CHOOSE</div><div class="flow-visual">◷</div><h3>Pick your focus mode</h3><p>Choose Study, Work, Personal or Sleep.</p></article>
+  <article class="flow-card"><div class="num">03 / FOCUS</div><div class="flow-visual">◉</div><h3>Protect your attention</h3><p>Set a timer and put selected distractions aside.</p></article>
+  <article class="flow-card"><div class="num">04 / REFLECT</div><div class="flow-visual">♡</div><h3>Pause before an override</h3><p>Share why you want to open a restricted app.</p></article>
+  <article class="flow-card"><div class="num">05 / LEARN</div><div class="flow-visual">✳</div><h3>Understand your patterns</h3><p>Turn repeated interruptions into useful insights.</p></article>
+ </div>
+</div></section>
+
+<section class="section section-white" id="features"><div class="wrap">
+ <div class="section-title"><h2>Not stricter rules.<br>A smarter relationship with your phone.</h2><p>PAUSE is designed to support real people and real routines — including the need to take a break.</p></div>
+ <div class="feature-grid">
+  <article class="feature-card"><div class="art"><div class="art-circle">▣</div><div class="art-circle peach">)))</div></div><h3>Focus, made physical</h3><p>A dedicated NFC card makes starting a focus session a deliberate, tangible action. One tap activates your chosen routine.</p></article>
+  <article class="feature-card"><div class="art"><div class="art-circle lav">⏳</div><div class="art-circle">☼</div></div><h3>Balanced app restrictions</h3><p>Choose apps and session durations. Essential access stays in mind, and an override remains possible after a moment of reflection.</p></article>
+  <article class="feature-card"><div class="art"><div class="art-circle peach">?</div><div class="art-circle lav">✎</div></div><h3>Reason-aware overrides</h3><p>When you want to bypass a restriction, PAUSE asks why and records the reason — not to judge, but to understand.</p></article>
+  <article class="feature-card wide"><div class="art"><div class="art-circle">✓</div><div class="art-circle peach">↗</div></div><h3>Your tasks, in the moment</h3><p>Connect a to-do list and see what's pending. PAUSE can suggest a small next step before you switch apps — while still respecting that breaks are important.</p></article>
+  <article class="feature-card wide"><div class="art"><div class="art-circle lav">☾</div><div class="art-circle">✳</div></div><h3>A gentler end to the day</h3><p>Digital Sunset lets you schedule a no-scroll window before bedtime, with selected apps limited and essential communication kept accessible.</p></article>
+ </div>
+</div></section>
+
+<section id="difference"><div class="wrap">
+ <div class="section-title"><h2>Screen-time tools show the numbers.<br>PAUSE looks at the moments behind them.</h2><p>Built-in Digital Wellbeing and Focus Mode features already offer useful timers, schedules and reports. PAUSE adds a physical trigger and a reflection loop that connects behaviour to action.</p></div>
+ <div class="comparison-wrap"><table class="compare">
+  <thead><tr><th>What matters</th><th>Typical built-in tools</th><th class="col-pause">PAUSE</th></tr></thead>
+  <tbody>
+   <tr><td>Starting focus</td><td>Open settings or an app</td><td class="col-pause">Tap a physical NFC card</td></tr>
+   <tr><td>Managing distractions</td><td>App timers and schedules</td><td class="col-pause">Profile-based, balanced restrictions</td></tr>
+   <tr><td>When you override</td><td>Extend or dismiss a limit</td><td class="col-pause">Pause, give a reason, then choose</td></tr>
+   <tr><td>Understanding habits</td><td>Screen-time statistics</td><td class="col-pause">Patterns behind interruptions</td></tr>
+   <tr><td>What to do next</td><td>Usage information</td><td class="col-pause">Task-linked suggestions and insights</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="section section-white"><div class="wrap insight">
+ <div class="insight-copy"><h2>Every interruption can teach you something.</h2><p>PAUSE can look for recurring reasons behind overrides and help you adjust your routines. Maybe your focus blocks are too long. Maybe a task needs to be broken down. The goal is progress, not perfection.</p></div>
+ <div class="insight-card"><div class="top"><span>Your week with PAUSE</span><span class="tag">Illustrative insight</span></div><div class="stat">7 of 11 <small>overrides linked to avoiding a pending task</small></div><div class="bars"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div><div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="insight-tip">✳ <b>Try this:</b> Break your next task into a 15-minute first step, then take a planned break.</div></div>
+</div></section>
+
+<section id="vision"><div class="wrap vision">
+ <div><h2>What if digital wellbeing felt like a natural part of your phone?</h2><p>Our vision is to bring PAUSE closer to the smartphone experience — with seamless NFC activation, deeper focus controls and personal insights through future device-level integration.</p></div>
+ <div class="vision-art"><div class="big-card"><strong>PAUSE</strong><span>)))</span><small>YOUR INTENTION. ONE TAP.</small></div></div>
+</div></section>
+
+<section class="closing"><div class="wrap"><h2>Don't just count your screen time.<br><span>Make your time count.</span></h2><p>One tap to begin. One conscious choice at a time. A little more space for the things that matter.</p><a class="btn primary" href="#home">Back to the beginning ↑</a></div></section>
+</main>
+<footer><div class="wrap"><span class="brand" style="font-size:13px"><span class="brand-icon" style="width:26px;height:26px;border-radius:9px;font-size:13px">Ⅱ</span> PAUSE</span><span>Product concept · iQOO TechQuest Buildathon</span><span>Give your attention room to breathe.</span></div></footer>
+</body></html>
